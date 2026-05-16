@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Excede - Desbloqueador ZIP</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Excede - Desbloqueador ZIP</h1>
+
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('unlock')">Desbloquear</button>
+      <button class="tab" onclick="showTab('list')">Listar</button>
+      <button class="tab" onclick="showTab('extract')">Extraer</button>
+      <button class="tab" onclick="showTab('read')">Leer</button>
+      <button class="tab" onclick="showTab('create')">Crear</button>
+      <button class="tab" onclick="showTab('replace')">Reemplazar</button>
+    </div>
+
+    <div id="unlock" class="card tab-content active">
+      <h3>Desbloquear hojas de Excel</h3>
+      <label>Archivo Excel (.xlsx)</label>
+      <div class="field-row">
+        <input type="text" id="unlockPath" placeholder="Selecciona un archivo Excel...">
+        <button class="btn-browse" onclick="selectExcelFile('unlockPath')">Examinar</button>
+      </div>
+      <label>Contraseña (si el archivo está cifrado)</label>
+      <input type="password" id="unlockPassword" placeholder="Dejar vacío si no tiene cifrado de apertura">
+      <button class="btn-action" onclick="unlockExcel()">Desbloquear hojas</button>
+    </div>
+
+    <div id="list" class="card tab-content active">
+      <h3>Listar contenido del ZIP</h3>
+      <label>Archivo ZIP</label>
+      <div class="field-row">
+        <input type="text" id="listPath" placeholder="Selecciona un archivo ZIP...">
+        <button class="btn-browse" onclick="selectZipFile('listPath')">Examinar</button>
+      </div>
+      <button class="btn-action" onclick="listZip()">Listar contenido</button>
+    </div>
+
+    <div id="extract" class="card tab-content">
+      <h3>Extraer archivos del ZIP</h3>
+      <label>Archivo ZIP</label>
+      <div class="field-row">
+        <input type="text" id="extractPath" placeholder="Selecciona un archivo ZIP...">
+        <button class="btn-browse" onclick="selectZipFile('extractPath')">Examinar</button>
+      </div>
+      <label>Carpeta de destino</label>
+      <div class="field-row">
+        <input type="text" id="extractDest" placeholder="Selecciona carpeta de destino...">
+        <button class="btn-browse" onclick="selectFolder('extractDest')">Examinar</button>
+      </div>
+      <button class="btn-action" onclick="extractZip()">Extraer archivos</button>
+    </div>
+
+    <div id="read" class="card tab-content">
+      <h3>Leer archivo dentro del ZIP</h3>
+      <label>Archivo ZIP</label>
+      <div class="field-row">
+        <input type="text" id="readPath" placeholder="Selecciona un archivo ZIP...">
+        <button class="btn-browse" onclick="selectZipFile('readPath')">Examinar</button>
+      </div>
+      <label>Nombre del archivo dentro del ZIP</label>
+      <input type="text" id="readEntry" placeholder="Ejemplo: contenido.xml">
+      <button class="btn-action" onclick="readFile()">Leer archivo</button>
+    </div>
+
+    <div id="create" class="card tab-content">
+      <h3>Crear archivo ZIP</h3>
+      <label>Archivo ZIP de salida</label>
+      <div class="field-row">
+        <input type="text" id="createOutput" placeholder="Nombre del archivo ZIP...">
+        <button class="btn-browse" onclick="selectSaveZip('createOutput')">Guardar como</button>
+      </div>
+      <label>Archivos a incluir (separados por coma)</label>
+      <div class="field-row">
+        <input type="text" id="createFiles" placeholder="archivo1.txt, archivo2.xml...">
+        <button class="btn-browse" onclick="selectMultipleFiles('createFiles')">Aadir</button>
+      </div>
+      <button class="btn-action" onclick="createZip()">Crear ZIP</button>
+    </div>
+
+    <div id="replace" class="card tab-content">
+      <h3>Reemplazar archivo dentro del ZIP</h3>
+      <label>Archivo ZIP</label>
+      <div class="field-row">
+        <input type="text" id="replacePath" placeholder="Selecciona un archivo ZIP...">
+        <button class="btn-browse" onclick="selectZipFile('replacePath')">Examinar</button>
+      </div>
+      <label>Nombre del archivo a reemplazar</label>
+      <input type="text" id="replaceEntry" placeholder="Ejemplo: contenido.xml">
+      <label>Nuevo contenido</label>
+      <textarea id="replaceContent" placeholder="Escribe o pega el nuevo contenido..."></textarea>
+      <button class="btn-action" onclick="replaceFile()">Reemplazar archivo</button>
+    </div>
+
+    <div class="card">
+      <h3>Resultado</h3>
+      <div id="output">Esperando operacin...</div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
